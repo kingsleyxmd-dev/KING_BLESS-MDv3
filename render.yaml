@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: king-bless-bot
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: OWNER_NUMBER
+        value: "233535502036"
+      - key: PAIR_NUMBER          # number the bot logs in with (e.g. 233535502036)
+        sync: false
+      - key: PREFIX
+        value: "."
+      - key: MODE
+        value: public
+      - key: CHATBOT              # true = auto AI replies in DMs
+        value: "true"
+      - key: GROQ_API_KEY         # from console.groq.com
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: SESSION_ID           # paste after first login to stay logged in
+        sync: false
+      - key: CHANNEL_LINKS        # comma separated WhatsApp channel links
+        sync: false
+      - key: MENU_IMAGE
+        value: "https://cdn.phototourl.com/anon/2026-12-10-38e7d769-5626-4040-af89-a2f2c812f7b5.jpg"
+      - key: MENU_AUDIO
+        value: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
